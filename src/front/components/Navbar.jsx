@@ -1,19 +1,33 @@
-import { Link } from "react-router-dom";
+import React from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { clearToken, getToken } from "../utils/auth";
 
 export const Navbar = () => {
+  const navigate = useNavigate();
+  const isAuthed = !!getToken();
 
-	return (
-		<nav className="navbar navbar-light bg-light">
-			<div className="container">
-				<Link to="/">
-					<span className="navbar-brand mb-0 h1">React Boilerplate</span>
-				</Link>
-				<div className="ml-auto">
-					<Link to="/demo">
-						<button className="btn btn-primary">Check the Context in action</button>
-					</Link>
-				</div>
-			</div>
-		</nav>
-	);
+  function logout() {
+    clearToken();
+    navigate("/login");
+  }
+
+  return (
+    <nav className="navbar navbar-light bg-light border-bottom">
+      <div className="container">
+        <Link className="navbar-brand" to="/">Auth App</Link>
+
+        <div className="d-flex gap-2">
+          <Link className="btn btn-outline-primary btn-sm" to="/signup">Signup</Link>
+          <Link className="btn btn-outline-success btn-sm" to="/login">Login</Link>
+          <Link className="btn btn-outline-dark btn-sm" to="/private">Private</Link>
+
+          {isAuthed && (
+            <button className="btn btn-danger btn-sm" onClick={logout}>
+              Logout
+            </button>
+          )}
+        </div>
+      </div>
+    </nav>
+  );
 };
